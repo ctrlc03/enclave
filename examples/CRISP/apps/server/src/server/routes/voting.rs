@@ -1,6 +1,6 @@
+use crate::config::CONFIG;
 use crate::server::{
     app_data::AppData,
-    config::CONFIG,
     database::SledDB,
     models::{EncryptedVote, VoteResponse, VoteResponseStatus},
     repo::CrispE3Repository,
