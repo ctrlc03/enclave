@@ -1764,6 +1764,19 @@ dependencies = [
 ]
 
 [[package]]
+name = "blake3"
+version = "1.8.2"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "3888aaa89e4b2a40fca9848e400f6a658a5a3978de7be858e209cafa8be9a4a0"
+dependencies = [
+ "arrayref",
+ "arrayvec",
+ "cc",
+ "cfg-if",
+ "constant_time_eq",
+]
+
+[[package]]
 name = "block-buffer"
 version = "0.10.4"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -2059,6 +2072,12 @@ dependencies = [
  "quote",
  "unicode-xid",
 ]
+
+[[package]]
+name = "constant_time_eq"
+version = "0.3.1"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "7c74b8349d32d297c9134b8c88677813a227df8f779daa29bfc29c183fe3dca6"
 
 [[package]]
 name = "cookie"
@@ -2635,6 +2654,21 @@ dependencies = [
 ]
 
 [[package]]
+name = "e3-encrypt"
+version = "0.1.0"
+dependencies = [
+ "e3-bfv-helpers",
+ "e3-greco-generator",
+ "fhe",
+ "fhe-traits",
+ "fhe-util",
+ "num-bigint",
+ "num-traits",
+ "rand 0.8.5",
+ "wasm-bindgen",
+]
+
+[[package]]
 name = "e3-entrypoint"
 version = "0.1.0"
 dependencies = [
@@ -2763,6 +2797,37 @@ dependencies = [
 ]
 
 [[package]]
+name = "e3-greco-generator"
+version = "0.1.0"
+source = "git+https://github.com/gnosisguild/greco#124628d764f335f2f5bff5d4907e7ddff90ef93d"
+dependencies = [
+ "blake3",
+ "clap",
+ "e3-greco-polynomial",
+ "fhe",
+ "fhe-math",
+ "fhe-traits",
+ "itertools 0.14.0",
+ "num-bigint",
+ "num-traits",
+ "rand 0.8.5",
+ "rayon",
+ "serde",
+ "serde_json",
+ "toml",
+]
+
+[[package]]
+name = "e3-greco-polynomial"
+version = "0.1.0"
+source = "git+https://github.com/gnosisguild/greco#124628d764f335f2f5bff5d4907e7ddff90ef93d"
+dependencies = [
+ "num-bigint",
+ "num-traits",
+ "serde",
+]
+
+[[package]]
 name = "e3-indexer"
 version = "0.1.0"
 dependencies = [
@@ -2874,6 +2939,7 @@ name = "e3-sdk"
 version = "0.1.0"
 dependencies = [
  "e3-bfv-helpers",
+ "e3-encrypt",
  "e3-evm-helpers",
  "e3-indexer",
 ]
@@ -5239,6 +5305,7 @@ checksum = "a5e44f723f1133c9deac646763579fdb3ac745e418f2a7af9cd0c431da1f20b9"
 dependencies = [
  "num-integer",
  "num-traits",
+ "serde",
 ]
 
 [[package]]
@@ -6843,6 +6910,15 @@ dependencies = [
 ]
 
 [[package]]
+name = "serde_spanned"
+version = "0.6.9"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "bf41e0cfaf7226dca15e8197172c295a782857fcb97fad1808a166870dee75a3"
+dependencies = [
+ "serde",
+]
+
+[[package]]
 name = "serde_urlencoded"
 version = "0.7.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -7453,10 +7529,25 @@ dependencies = [
 ]
 
 [[package]]
+name = "toml"
+version = "0.8.23"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "dc1beb996b9d83529a9e75c17a1686767d148d70663143c7854d8b4a09ced362"
+dependencies = [
+ "serde",
+ "serde_spanned",
+ "toml_datetime",
+ "toml_edit",
+]
+
+[[package]]
 name = "toml_datetime"
 version = "0.6.11"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "22cddaf88f4fbc13c51aebbf5f8eceb5c7c5a9da2ac40a13519eb5b0a0e8f11c"
+dependencies = [
+ "serde",
+]
 
 [[package]]
 name = "toml_edit"
@@ -7465,9 +7556,18 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "41fe8c660ae4257887cf66394862d21dbca4a6ddd26f04a3560410406a2f819a"
 dependencies = [
  "indexmap 2.9.0",
+ "serde",
+ "serde_spanned",
  "toml_datetime",
+ "toml_write",
  "winnow",
 ]
+
+[[package]]
+name = "toml_write"
+version = "0.1.2"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "5d99f8c9a7727884afe522e9bd5edbfc91a3312b36a77b5fb8926e4c31a41801"
 
 [[package]]
 name = "tonic"

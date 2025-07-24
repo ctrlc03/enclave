@@ -1,12 +1,8 @@
 use crate::{build_bfv_params_arc, params::SET_2048_1032193_1};
-use anyhow::anyhow;
-use anyhow::Result;
-use fhe_rs::bfv::Encoding;
-use fhe_rs::bfv::Plaintext;
-use fhe_rs::bfv::PublicKey;
+use anyhow::{anyhow, Result};
+use fhe_rs::bfv::{Encoding, Plaintext, PublicKey};
 use fhe_traits::{DeserializeParametrized, FheEncoder, FheEncrypter, Serialize};
-use rand::CryptoRng;
-use rand::RngCore;
+use rand::{CryptoRng, RngCore};
 
 pub fn bfv_encrypt_u64<R>(data: u64, public_key: Vec<u8>, mut rng: R) -> Result<Vec<u8>>
 where
