@@ -11,9 +11,7 @@ crate-type = ["cdylib"]
 
 [dependencies]
 e3-encrypt.workspace = true
-fhe_rs.workspace = true
-fhe-traits.workspace = true
 
-wasm-bindgen = "0.2.99"
 getrandom = { version = "0.2", features = ["js"] }
+wasm-bindgen = "0.2.99"
 js-sys = "0.3"

@@ -3,7 +3,13 @@ import init from "@gnosis-guild/e3-wasm/init";
 
 import type { BfvVerifiableEncryptionResult } from "./types";
 
-export async function encryptNumber(
+/**
+ * Encrypt a number using the BFV scheme
+ * @param data - The number to encrypt
+ * @param public_key - The public key to use for encryption
+ * @returns The encrypted number
+ */
+export async function bfvEncryptNumber(
   data: bigint,
   public_key: Uint8Array,
 ): Promise<Uint8Array> {
@@ -11,7 +17,13 @@ export async function encryptNumber(
   return bfv_encrypt_number(data, public_key);
 }
 
-export async function verifiableEncryptNumber(
+/**
+ * Encrypt a number using the BFV scheme and generate circuit inputs for Greco
+ * @param data - The number to encrypt
+ * @param public_key - The public key to use for encryption
+ * @returns The encrypted number and circuit inputs
+ */
+export async function bfvVerifiableEncryptNumber(
   data: bigint,
   public_key: Uint8Array,
 ): Promise<BfvVerifiableEncryptionResult> {
