@@ -1,0 +1,39 @@
+{
+  "name": "@weft-e3/contracts",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "WEFT E3 Program contract — federated learning on Interfold",
+  "files": [
+    "contracts",
+    "dist"
+  ],
+  "exports": {
+    "./contracts/*": "./contracts/*"
+  },
+  "scripts": {
+    "compile": "hardhat compile",
+    "test": "hardhat test mocha",
+    "deploy:contracts": "hardhat run deploy/run-weft.ts",
+    "clean:deployments": "hardhat utils:clean-deployments",
+    "deploy:local": "hardhat run scripts/deploy-local.ts"
+  },
+  "dependencies": {
+    "@interfold/contracts": "workspace:*",
+    "@zk-kit/lazy-imt.sol": "2.0.0-beta.12",
+    "poseidon-solidity": "^0.0.5"
+  },
+  "devDependencies": {
+    "@nomicfoundation/hardhat-keystore": "3.0.3",
+    "@nomicfoundation/hardhat-toolbox-mocha-ethers": "3.0.0",
+    "@openzeppelin/contracts": "^5.0.2",
+    "@types/chai": "^4.2.0",
+    "@types/mocha": ">=9.1.0",
+    "@types/node": "^22.18.0",
+    "chai": "^6.2.0",
+    "dotenv": "^16.4.5",
+    "ethers": "^6.15.0",
+    "hardhat": "3.0.11",
+    "typescript": "5.8.3"
+  }
+}

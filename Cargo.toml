@@ -50,6 +50,8 @@ exclude = [
   "examples/CRISP",
   "examples/CRISP/server",
   "examples/CRISP/program",
+  "examples/weft",
+  "examples/weft/program",
   # client needs to be able to build crates/support independently
   "crates/support",
   "crates/support-scripts/dev",

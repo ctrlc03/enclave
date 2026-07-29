@@ -1,0 +1,23 @@
+{
+  "_comment": "Cross-language encoding fixtures. Asserted by program/src/encoding.rs::tests::matches_shared_fixtures (Rust) and tests/parity.test.ts (TypeScript). Any change must be made on both sides.",
+  "plaintextModulus": 1000000,
+  "scaleFactor": 1024,
+  "cases": [
+    { "gradient": 0.0, "encoded": 0 },
+    { "gradient": 1.0, "encoded": 1024 },
+    { "gradient": -1.0, "encoded": 998976 },
+    { "gradient": 0.5, "encoded": 512 },
+    { "gradient": -0.5, "encoded": 999488 },
+    { "gradient": 0.125, "encoded": 128 },
+    { "gradient": -0.125, "encoded": 999872 },
+    { "gradient": 5.0, "encoded": 1024 },
+    { "gradient": -5.0, "encoded": 998976 },
+    { "gradient": 0.0009765625, "encoded": 1 },
+    { "gradient": -0.0009765625, "encoded": 999999 }
+  ],
+  "scaleFactors": [
+    { "plaintextModulus": 1000000, "numClients": 3, "maxScaleFactor": 131072 },
+    { "plaintextModulus": 1000000, "numClients": 10, "maxScaleFactor": 32768 },
+    { "plaintextModulus": 100, "numClients": 3, "maxScaleFactor": 16 }
+  ]
+}

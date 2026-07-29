@@ -1,0 +1,47 @@
+{
+  "name": "@weft-e3/main",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "WEFT — Weighted Encrypted Federated Training on Interfold",
+  "scripts": {
+    "compile:contracts": "pnpm -C packages/weft-contracts compile",
+    "test:contracts": "pnpm -C packages/weft-contracts test",
+    "deploy:contracts": "pnpm -C packages/weft-contracts deploy:contracts",
+    "test:sdk": "pnpm -C packages/weft-sdk test",
+    "typecheck": "pnpm -C packages/weft-sdk typecheck && pnpm -C coordinator typecheck && pnpm -C client typecheck && tsc --noEmit",
+    "test:rust": "cargo test --manifest-path Cargo.toml",
+    "test": "pnpm test:rust && pnpm test:sdk && pnpm test:contracts",
+    "demo": "tsx scripts/run-round.ts",
+    "dev:all": "./scripts/dev_all.sh",
+    "dev:ciphernodes": "./scripts/dev_ciphernodes.sh",
+    "dev:program": "./scripts/dev_program.sh",
+    "dev:evm": "anvil --host 0.0.0.0 --chain-id 31337 --block-time 1 --mnemonic 'test test test test test test test test test test test junk' --silent",
+    "dev:frontend": "./scripts/dev_frontend.sh",
+    "demo:request": "tsx scripts/request-round.ts",
+    "sync:client-env": "./scripts/sync_client_env.sh",
+    "compile:circuits": "bash ./scripts/compile_circuits.sh",
+    "compute:vk-hash": "bash ./scripts/compute_vk_hash.sh",
+    "test:circuits": "cd circuits/lib && nargo test",
+    "submit": "tsx scripts/submit-gradients.ts",
+    "dev:server": "./scripts/dev_server.sh"
+  },
+  "devDependencies": {
+    "@interfold/config": "^0",
+    "@types/node": "^22.18.0",
+    "dotenv": "^16.4.5",
+    "tsx": "^4.20.3",
+    "typescript": "5.8.3",
+    "concurrently": "^9.1.2",
+    "wait-on": "^8.0.3",
+    "@types/express": "^5.0.2"
+  },
+  "dependencies": {
+    "@interfold/sdk": "workspace:*",
+    "@weft-e3/coordinator": "workspace:*",
+    "@weft-e3/sdk": "workspace:*",
+    "viem": "2.38.6",
+    "@weft-e3/client": "workspace:*",
+    "express": "^5.1.0"
+  }
+}

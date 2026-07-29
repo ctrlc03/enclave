@@ -6,6 +6,11 @@ packages:
   - examples/CRISP/packages/crisp-sdk
   - examples/CRISP/packages/crisp-contracts
   - examples/CRISP/packages/crisp-zk-inputs
+  - examples/weft
+  - examples/weft/client
+  - examples/weft/coordinator
+  - examples/weft/packages/weft-contracts
+  - examples/weft/packages/weft-sdk
   - packages/interfold-config
   - packages/interfold-react
   - packages/interfold-sdk

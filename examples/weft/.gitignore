@@ -1,0 +1,27 @@
+node_modules
+.env
+.direnv
+
+# Hardhat files
+packages/weft-contracts/cache
+packages/weft-contracts/artifacts
+
+# TypeChain files
+packages/weft-contracts/types
+
+.interfold/data/
+.interfold/config/
+.interfold/caches/
+.interfold/generated/
+# Downloaded prover binary and circuit artifacts (~100MB), fetched by `interfold noir setup`.
+.interfold/noir/
+
+# Noir build output. Regenerate with `pnpm compile:circuits`; the SDK imports the JSON
+# from here, so a fresh clone must run that before building weft-sdk.
+circuits/**/target/
+
+/target
+dist
+
+/deployments
+tmux-*.log

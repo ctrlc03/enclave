@@ -40,6 +40,7 @@ test-results/
 
 # submodules
 examples/CRISP/packages/crisp-contracts/lib/risc0-ethereum
+examples/weft/packages/weft-contracts/lib/risc0-ethereum
 templates/default/lib/risc0-ethereum
 
 .claude/

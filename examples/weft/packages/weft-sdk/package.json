@@ -1,0 +1,28 @@
+{
+  "name": "@weft-e3/sdk",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "WEFT client SDK — gradient encoding and encrypted submission",
+  "main": "src/index.ts",
+  "types": "src/index.ts",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "build": "tsc",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@interfold/sdk": "workspace:*",
+    "viem": "2.38.6",
+    "@aztec/bb.js": "3.0.0-nightly.20260102",
+    "@noir-lang/noir_js": "1.0.0-beta.16"
+  },
+  "devDependencies": {
+    "@types/node": "^22.18.0",
+    "typescript": "5.8.3",
+    "vitest": "^2.1.9"
+  }
+}
